@@ -8,9 +8,9 @@ services:
       - 0.0.0.0:11470:11470/tcp
       - 0.0.0.0:12470:12470/tcp
     # Comment out or change these mappings if the host devices are unavailable.
-    devices:
-      - /dev/dri/card0:/dev/dri/card0
-      - /dev/dri/renderD128:/dev/dri/renderD128
+    # devices:
+    #   - /dev/dri/card0:/dev/dri/card0
+    #   - /dev/dri/renderD128:/dev/dri/renderD128
     volumes:
       - ${APP_DATA_DIR}/data/stremio-server:/root/.stremio-server
     environment:
