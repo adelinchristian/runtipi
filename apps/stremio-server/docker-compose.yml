@@ -8,8 +8,10 @@ services:
       - 0.0.0.0:11470:11470/tcp
       - 0.0.0.0:12470:12470/tcp
     # Comment out or change these mappings if the host devices are unavailable.
+    # Use docker compose overrides in runtipi to enable/modify these device mappings as needed.
     # devices:
-    #   - /dev/dri/card0:/dev/dri/card0
+    #   - /dev/dri/card0:/dev/dri/card0 #in asustor nas ai card0
+    #   - /dev/dri/card1:/dev/dri/card0 #in proxmox ai card1,
     #   - /dev/dri/renderD128:/dev/dri/renderD128
     volumes:
       - ${APP_DATA_DIR}/data/stremio-server:/root/.stremio-server
