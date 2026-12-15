@@ -1,6 +1,6 @@
 services:
   listenarr:
-    image: ghcr.io/therobbiedavis/listenarr:canary
+    image: ghcr.io/listenarrs/listenarr:canary # canary-1.11.5
     restart: unless-stopped
     networks:
       listenarr__user_network:
@@ -10,7 +10,7 @@ services:
     environment:
       LISTENARR_PUBLIC_URL: ${LISTENARR_PUBLIC_URL}
     ports:
-      - ${APP_PORT}:5000
+      - ${APP_PORT}:4545
     volumes:
       - /share/Download:/share/Download
       - ${APP_DATA_DIR}/data/config:/app/config

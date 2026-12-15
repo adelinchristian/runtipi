@@ -6,7 +6,7 @@
     "name": "Seerr",
     "description": "Seerr is a free and open source media request and discovery manager for Jellyfin, Plex, and Emby. It integrates with your existing services like Sonarr and Radarr, features a customizable request system, granular permissions, notification agents, watchlisting & blacklisting, and a mobile-friendly design. This is the unified successor to Overseerr and Jellyseerr.",
     "version": "develop",
-    "tipi_version": 1,
+    "tipi_version": 2,
     "short_desc": "Media request manager",
     "author": "seerr-team",
     "source": "https://github.com/seerr-team/seerr",
@@ -24,5 +24,5 @@
     "dynamic_config": true,
     "min_tipi_version": "3.0.0",
     "created_at": 1765747762098,
-    "updated_at": 1765747762098
+    "updated_at": 1797336079627
 }

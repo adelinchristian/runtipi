@@ -2,7 +2,7 @@
   "services": [
     {
       "name": "holyarrs",
-      "image": "holyarrs/holyarrs:1.3.11",
+      "image": "holyarrs/holyarrs:latest",
       "isMain": true,
       "internalPort": "6262",
       "environment": [

@@ -18,11 +18,11 @@
     "amd64",
     "arm64"
   ],
-  "tipi_version": 1,
-  "version": "6",
+  "tipi_version": 2,
+  "version": "6.3.0.112",
   "dynamic_config": true,
   "form_fields": [],
   "https": true,
   "created_at": 1792022400000,
-  "updated_at": 1792022400000
+  "updated_at": 1797336079627
 }

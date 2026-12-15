@@ -1,6 +1,6 @@
 services:
   frigate:
-    image: ghcr.io/blakeblackshear/frigate:stable
+    image: ghcr.io/blakeblackshear/frigate:stable # 0.18.4
     restart: unless-stopped
     shm_size: "512mb"
     networks:

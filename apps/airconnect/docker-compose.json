@@ -2,7 +2,7 @@
   "services": [
     {
       "name": "airconnect",
-      "image": "1activegeek/airconnect",
+      "image": "1activegeek/airconnect:latest",
       "isMain": true,
       "internalPort": "",
       "environment": [

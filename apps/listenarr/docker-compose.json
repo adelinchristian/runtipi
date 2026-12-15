@@ -2,9 +2,9 @@
   "services": [
     {
       "name": "listenarr",
-      "image": "ghcr.io/therobbiedavis/listenarr:canary",
+      "image": "ghcr.io/listenarrs/listenarr:canary",
       "isMain": true,
-      "internalPort": "5000",
+      "internalPort": "4545",
       "environment": [
         {
           "key": "LISTENARR_PUBLIC_URL",

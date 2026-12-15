@@ -1,6 +1,6 @@
 services:
   ombi:
-    image: lscr.io/linuxserver/ombi:development
+    image: lscr.io/linuxserver/ombi:development # 4.60.20-development
     restart: unless-stopped
     networks:
       - tipi_main_network

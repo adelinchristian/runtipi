@@ -1,6 +1,6 @@
 services:
   ombi:
-    image: lscr.io/linuxserver/ombi:development
+    image: lscr.io/linuxserver/ombi:development # 4.60.20-development
     restart: unless-stopped
     networks:
       airconnect__user_network:
@@ -23,7 +23,7 @@ services:
       runtipi.appurn: airconnect:_user
     hostname: ombi
   airconnect:
-    image: 1activegeek/airconnect
+    image: 1activegeek/airconnect:latest # 1.12.5
     restart: unless-stopped
     network_mode: host
     environment:

@@ -4,7 +4,7 @@
   "services": [
     {
       "name": "tuliprox",
-      "image": "ghcr.io/euzu/tuliprox:3.3.0",
+      "image": "ghcr.io/euzu/tuliprox:latest",
       "isMain": true,
       "internalPort": 8901,
       "user": "1000:1000",

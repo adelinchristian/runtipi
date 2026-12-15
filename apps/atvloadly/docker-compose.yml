@@ -2,7 +2,7 @@ x-runtipi:
   schema_version: 2
 services:
   atvloadly:
-    image: bitxeno/atvloadly
+    image: bitxeno/atvloadly:latest # v0.9.0
     hostname: atvloadly
     volumes:
       - ${APP_DATA_DIR}/data:/data

@@ -20,9 +20,9 @@
     "arm64"
   ],
   "version": "3.3.0",
-  "tipi_version": 1,
+  "tipi_version": 2,
   "dynamic_config": true,
   "form_fields": [],
   "created_at": 1795798883514,
-  "updated_at": 1795798883514
+  "updated_at": 1797336079627
 }

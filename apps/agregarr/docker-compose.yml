@@ -1,6 +1,6 @@
 services:
   agregarr:
-    image: agregarr/agregarr:latest
+    image: agregarr/agregarr:latest # v2.4.2
     restart: unless-stopped
     networks:
       - tipi_main_network

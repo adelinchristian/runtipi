@@ -5,8 +5,8 @@
     "port": 3000,
     "name": "Syncio",
     "description": "Syncio is a comprehensive management system for Stremio addons and users. Organize users into groups, install and manage Stremio addons, keep addons synchronized across all users' accounts, and control access with authentication. Features include group management, addon management with resource filtering, smart sync, protected addons, import/export capabilities, and a modern responsive UI with multiple themes.",
-    "version": "0.3.2",
-    "tipi_version": 1,
+    "version": "private-v1.2.0",
+    "tipi_version": 2,
     "short_desc": "Stremio addon user management",
     "author": "iamneur0",
     "source": "https://github.com/iamneur0/syncio",
@@ -58,5 +58,5 @@
     "dynamic_config": true,
     "min_tipi_version": "3.0.0",
     "created_at": 1765746199780,
-    "updated_at": 1765746199780
+    "updated_at": 1797336079627
 }

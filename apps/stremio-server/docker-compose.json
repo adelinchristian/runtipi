@@ -3,7 +3,7 @@
     "schemaVersion": 2,
     "services": [
         {
-            "image": "stremio/server:v4.22.6",
+            "image": "stremio/server:latest",
             "name": "stremio-server",
             "isMain": true,
             "internalPort": 11470,
