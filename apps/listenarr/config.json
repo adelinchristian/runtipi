@@ -17,9 +17,10 @@
     "amd64",
     "arm64"
   ],
-  "tipi_version": 2,
+  "tipi_version": 3,
   "version": "canary-1.11.5",
   "dynamic_config": true,
+  "min_tipi_version": "4.7.0",
   "deprecated": false,
   "force_expose": false,
   "generate_vapid_keys": false,
@@ -34,6 +35,6 @@
   ],
   "https": false,
   "created_at": 1767166766213,
-  "updated_at": 1797336079627,
+  "updated_at": 1797337553851,
   "force_pull": false
 }

@@ -38,6 +38,11 @@ Stremio Server is the backend streaming component that powers Stremio clients. I
 
 ---
 
+## GPU DEVICES
+The default configuration maps `/dev/dri/card0` and `/dev/dri/renderD128` into the container. Both devices must exist on the host. If they are unavailable or use different paths, comment out or adjust the `devices` mappings in the app's `docker-compose.yml`. App store updates may overwrite local changes.
+
+---
+
 ## 📁 VOLUMES
 | Host folder | Container folder | Comment |
 | ----------- | ---------------- | ------- |

@@ -1,0 +1,13 @@
+x-runtipi:
+  schema_version: 2
+services:
+  reostream:
+    image: ghcr.io/volttech21/reostream:latest # 0.2.21
+    container_name: reostream
+    hostname: reostream
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
+    network_mode: host
+    x-runtipi:
+      internal_port: "8562"
+      is_main: true

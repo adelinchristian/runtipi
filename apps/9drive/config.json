@@ -14,7 +14,7 @@
   "https": false,
   "dynamic_config": true,
   "supported_architectures": ["amd64", "arm64"],
-  "tipi_version": 1,
+  "tipi_version": 2,
   "version": "latest",
   "form_fields": [
     {
@@ -63,6 +63,6 @@
     }
   ],
   "created_at": 1787788800000,
-  "updated_at": 1787788800000,
+  "updated_at": 1797337553851,
   "min_tipi_version": "4.7.0"
 }

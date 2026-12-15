@@ -1,18 +1,20 @@
+x-runtipi:
+  schema_version: 2
 services:
   omada-controller:
     image: mbentley/omada-controller:6 # 6.3.0.112
-    restart: unless-stopped
-    stop_grace_period: 60s
+    container_name: omada-controller-host
+    volumes:
+      - ${APP_DATA_DIR}/data:/opt/tplink/EAPController/data
+      - ${APP_DATA_DIR}/logs:/opt/tplink/EAPController/logs
+    environment:
+      - TZ=${TZ}
+    network_mode: host
     ulimits:
       nofile:
         soft: 4096
         hard: 8192
-    network_mode: host
-    environment:
-      TZ: ${TZ}
-    volumes:
-      - ${APP_DATA_DIR}/data:/opt/tplink/EAPController/data
-      - ${APP_DATA_DIR}/logs:/opt/tplink/EAPController/logs
-    labels:
-      runtipi.managed: true
-      runtipi.appurn: omada-controller-host:_user
+    stop_grace_period: 60s
+    x-runtipi:
+      internal_port: "8043"
+      is_main: true

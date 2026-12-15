@@ -6,7 +6,7 @@
   "name": "AIOMetadata",
   "description": "Ultimate Stremio metadata addon aggregating movies, series, and anime metadata from multiple sources (TMDB, TVDB, MAL, AniList, IMDb, TVmaze, Fanart.tv, MDBList).",
   "version": "4.3.1",
-  "tipi_version": 46,
+  "tipi_version": 47,
   "short_desc": "Multi-source Stremio metadata addon",
   "author": "JigSawFr",
   "source": "https://github.com/JigSawFr/aiometadata-docker",
@@ -158,7 +158,7 @@
     "amd64"
   ],
   "dynamic_config": true,
-  "min_tipi_version": "4.6.5",
+  "min_tipi_version": "4.7.0",
   "created_at": 1732492800000,
-  "updated_at": 1797336079627
+  "updated_at": 1797337553851
 }

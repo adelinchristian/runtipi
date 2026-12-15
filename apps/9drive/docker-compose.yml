@@ -1,0 +1,41 @@
+x-runtipi:
+  schema_version: 2
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: 9drive-mysql
+    hostname: mysql
+    volumes:
+      - ${APP_DATA_DIR}/data/mysql:/var/lib/mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD:-root}
+      - MYSQL_DATABASE=${MYSQL_DATABASE:-9drive}
+      - MYSQL_USER=${MYSQL_USER:-9drive}
+      - MYSQL_PASSWORD=${MYSQL_PASSWORD:-change-this-database-password}
+  backend:
+    image: ghcr.io/adelinchristian/9drive-backend:latest
+    container_name: 9drive-backend
+    hostname: backend
+    environment:
+      - DATABASE_URL=mysql://${MYSQL_USER:-9drive}:${MYSQL_PASSWORD:-change-this-database-password}@mysql:3306/${MYSQL_DATABASE:-9drive}
+      - APP_PORT=4000
+      - FRONTEND_URL=http://frontend
+      - JWT_ACCESS_SECRET=${JWT_ACCESS_SECRET}
+      - TOKEN_ENCRYPTION_KEY=${TOKEN_ENCRYPTION_KEY}
+      - ACCESS_TOKEN_TTL_SECONDS=${ACCESS_TOKEN_TTL_SECONDS:-3600}
+      - REFRESH_TOKEN_TTL_DAYS=${REFRESH_TOKEN_TTL_DAYS:-30}
+      - MAX_UPLOAD_BYTES=5368709120
+      - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID:-}
+      - GOOGLE_CLIENT_SECRET=${GOOGLE_CLIENT_SECRET:-}
+      - GOOGLE_REDIRECT_URI=${GOOGLE_REDIRECT_URI:-}
+      - RECAPTCHA_SECRET_KEY=${RECAPTCHA_SECRET_KEY:-}
+  frontend:
+    image: ghcr.io/adelinchristian/9drive-frontend:latest
+    container_name: 9drive
+    hostname: frontend
+    environment:
+      - VITE_API_URL=${VITE_API_URL:-/api}
+      - VITE_RECAPTCHA_SITE_KEY=${VITE_RECAPTCHA_SITE_KEY:-}
+    x-runtipi:
+      internal_port: "80"
+      is_main: true

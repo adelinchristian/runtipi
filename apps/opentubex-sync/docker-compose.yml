@@ -1,0 +1,17 @@
+x-runtipi:
+  schema_version: 2
+services:
+  opentubex-sync:
+    image: ghcr.io/opentubex/sync-server:latest-sqlite # latest-sqlite
+    container_name: opentubex-sync
+    volumes:
+      - ${APP_DATA_DIR}/data:/app/data
+    environment:
+      - DATABASE_URL=./data/db.sqlite
+      - SECRET_KEY=${OPENTUBEX_SYNC_SECRET}
+      - USERNAME_SECRET=${OPENTUBEX_SYNC_SECRET}
+      - ALLOW_REGISTRATION=${OPENTUBEX_SYNC_ALLOW_REGISTRATION}
+      - MIGRATION_APPROVAL=${OPENTUBEX_SYNC_MIGRATION_APPROVAL:-}
+    x-runtipi:
+      internal_port: 8080
+      is_main: true

@@ -7,20 +7,8 @@
   "addLabels": [
     "renovate"
   ],
-  "enabledManagers": ["regex"],
+  "enabledManagers": ["docker-compose"],
   "automergeStrategy": "rebase",
-  "customManagers": [
-    {
-      "customType": "regex",
-      "fileMatch": [
-        "^.*docker-compose\\.json$"
-      ],
-      "matchStrings": [
-        "\"image\": \"(?<depName>.*?):(?<currentValue>.*?)\","
-      ],
-      "datasourceTemplate": "docker"
-    }
-  ],
   "packageRules": [
     {
       "matchUpdateTypes": [
@@ -51,7 +39,7 @@
   ],
   "postUpgradeTasks": {
     "commands": [
-      "bun ./scripts/update-config.ts {{packageFile}} {{newVersion}}",
+      "bun ./scripts/update-config.ts \"{{{packageFile}}}\" \"{{{newVersion}}}\" \"{{{depName}}}\"",
       "bun install && bun run test"
     ],
     "fileFilters": [

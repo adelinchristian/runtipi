@@ -1,0 +1,18 @@
+x-runtipi:
+  schema_version: 2
+services:
+  syncio:
+    image: ghcr.io/iamneur0/syncio:private # private-v1.2.0
+    container_name: syncio
+    ports:
+      - 4000:4000
+    volumes:
+      - ${APP_DATA_DIR}/data:/app/data
+    environment:
+      - JWT_SECRET=${SYNCIO_JWT_SECRET}
+      - ENCRYPTION_KEY=${SYNCIO_ENCRYPTION_KEY}
+      - SYNCIO_PRIVATE_USERNAME=${SYNCIO_PRIVATE_USERNAME}
+      - SYNCIO_PRIVATE_PASSWORD=${SYNCIO_PRIVATE_PASSWORD}
+    x-runtipi:
+      internal_port: 3000
+      is_main: true

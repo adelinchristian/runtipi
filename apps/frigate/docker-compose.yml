@@ -1,26 +1,25 @@
+x-runtipi:
+  schema_version: 2
 services:
   frigate:
     image: ghcr.io/blakeblackshear/frigate:stable # 0.18.4
-    restart: unless-stopped
-    shm_size: "512mb"
-    networks:
-      - tipi_main_network
-    environment:
-      TZ: ${TZ}
+    container_name: frigate
+    hostname: frigate
     ports:
-      - ${APP_PORT}:8971
-      - 5000:5000
-      - 8554:8554
-      - 8555:8555/tcp
-      - 8555:8555/udp
-    devices:
-      - /dev/bus/usb:/dev/bus/usb
-      - /dev/dri/renderD128:/dev/dri/renderD128
+      - 0.0.0.0:5000:5000/tcp
+      - 0.0.0.0:8554:8554/tcp
+      - 0.0.0.0:8555:8555/tcp
+      - 0.0.0.0:8555:8555/udp
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - ${APP_DATA_DIR}/data/config:/config
       - ${APP_DATA_DIR}/data/media:/media/frigate
-    labels:
-      runtipi.managed: true
-      runtipi.appurn: frigate:_user
-    hostname: frigate
+    environment:
+      - TZ=${TZ}
+    shm_size: 512mb
+    devices:
+      - /dev/bus/usb:/dev/bus/usb
+      - /dev/dri/renderD128:/dev/dri/renderD128
+    x-runtipi:
+      internal_port: "8971"
+      is_main: true

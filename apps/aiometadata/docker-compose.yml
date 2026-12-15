@@ -1,0 +1,59 @@
+x-runtipi:
+  schema_version: 2
+services:
+  aiometadata:
+    image: ghcr.io/jigsawfr/aiometadata-docker:latest # 4.3.1
+    container_name: aiometadata
+    volumes:
+      - ${APP_DATA_DIR}/data/aiometadata/data:/app/addon/data
+    environment:
+      - PORT=1337
+      - TMDB_API=${AIOMETADATA_TMDB_API}
+      - TVDB_API_KEY=${AIOMETADATA_TVDB_API_KEY}
+      - FANART_API_KEY=${AIOMETADATA_FANART_API_KEY}
+      - MDBLIST_API_KEY=${AIOMETADATA_MDBLIST_API_KEY}
+      - RPDB_API_KEY=${AIOMETADATA_RPDB_API_KEY}
+      - HOST_NAME=${AIOMETADATA_HOST_NAME:-${APP_PROTOCOL}://${APP_DOMAIN}}
+      - REDIS_URL=redis://aiometadata_redis:6379
+      - DATABASE_URI=sqlite://addon/data/db.sqlite
+      - ADMIN_KEY=${AIOMETADATA_ADMIN_KEY}
+      - ADDON_PASSWORD=${AIOMETADATA_ADDON_PASSWORD}
+      - GEMINI_API_KEY=${AIOMETADATA_GEMINI_API_KEY}
+      - ANILIST_CLIENT_ID=${AIOMETADATA_ANILIST_CLIENT_ID}
+      - ANILIST_CLIENT_SECRET=${AIOMETADATA_ANILIST_CLIENT_SECRET}
+      - ANILIST_REDIRECT_URI=${AIOMETADATA_ANILIST_REDIRECT_URI}
+      - TRAKT_CLIENT_ID=${AIOMETADATA_TRAKT_CLIENT_ID}
+      - TRAKT_CLIENT_SECRET=${AIOMETADATA_TRAKT_CLIENT_SECRET}
+      - TRAKT_REDIRECT_URI=${AIOMETADATA_TRAKT_REDIRECT_URI}
+      - SOCKS_PROXY_URL=${AIOMETADATA_SOCKS_PROXY_URL}
+      - META_TTL=604800
+      - CATALOG_TTL=86400
+      - CATALOG_LIST_ITEMS_SIZE=20
+      - LOG_LEVEL=info
+      - CACHE_WARM_INTERVAL_HOURS=${AIOMETADATA_CACHE_WARM_INTERVAL_HOURS:-24}
+      - CACHE_WARM_LANGUAGE=${AIOMETADATA_CACHE_WARM_LANGUAGE:-en-US}
+      - DISABLE_METRICS=${AIOMETADATA_DISABLE_METRICS:-true}
+    depends_on:
+      - aiometadata_redis
+    healthcheck:
+      test: wget -q --spider http://localhost:1337/api/cache/health || exit 1
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    x-runtipi:
+      internal_port: 1337
+      is_main: true
+  aiometadata_redis:
+    image: redis:latest
+    container_name: aiometadata-redis
+    command: redis-server --appendonly yes --save 60 1
+    volumes:
+      - ${APP_DATA_DIR}/data/aiometadata/cache:/data
+    healthcheck:
+      test: redis-cli ping
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    x-runtipi:
+      is_main: false

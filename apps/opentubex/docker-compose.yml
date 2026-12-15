@@ -1,0 +1,63 @@
+x-runtipi:
+  schema_version: 2
+services:
+  opentubex:
+    image: ghcr.io/opentubex/opentubex-web:latest # 0.38.6-beta
+    container_name: opentubex
+    depends_on:
+      invidious:
+        condition: service_healthy
+    x-runtipi:
+      internal_port: 80
+      is_main: true
+  invidious:
+    image: quay.io/invidious/invidious:latest
+    container_name: opentubex-invidious
+    environment:
+      - |-
+        INVIDIOUS_CONFIG=db:
+          dbname: invidious
+          user: kemal
+          password: "${OPENTUBEX_DB_PASSWORD}"
+          host: invidious-db
+          port: 5432
+        check_tables: true
+        invidious_companion:
+          - private_url: "http://companion:8282/companion"
+        invidious_companion_key: "${OPENTUBEX_COMPANION_KEY_V2}"
+        hmac_key: "${OPENTUBEX_HMAC_KEY}"
+        login_enabled: false
+    depends_on:
+      invidious-db:
+        condition: service_healthy
+      companion:
+        condition: service_started
+    healthcheck:
+      test: wget -nv --tries=1 --spider http://127.0.0.1:3000/api/v1/stats || exit 1
+      interval: 30s
+      timeout: 5s
+      retries: 2
+      start_period: 60s
+  companion:
+    image: quay.io/invidious/invidious-companion:latest
+    container_name: opentubex-companion
+    environment:
+      - SERVER_SECRET_KEY=${OPENTUBEX_COMPANION_KEY_V2}
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+  invidious-db:
+    image: postgres:18-alpine
+    container_name: opentubex-invidious-db
+    volumes:
+      - ${APP_DATA_DIR}/data/postgres:/var/lib/postgresql
+    environment:
+      - POSTGRES_DB=invidious
+      - POSTGRES_USER=kemal
+      - POSTGRES_PASSWORD=${OPENTUBEX_DB_PASSWORD}
+    healthcheck:
+      test: pg_isready -U kemal -d invidious
+      interval: 10s
+      timeout: 5s
+      retries: 5

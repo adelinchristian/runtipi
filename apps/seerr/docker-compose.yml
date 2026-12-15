@@ -1,0 +1,14 @@
+x-runtipi:
+  schema_version: 2
+services:
+  seerr:
+    image: ghcr.io/seerr-team/seerr:develop # develop
+    container_name: seerr
+    volumes:
+      - ${APP_DATA_DIR}/data/config:/app/config
+    environment:
+      - TZ=${TZ}
+      - LOG_LEVEL=info
+    x-runtipi:
+      internal_port: 5055
+      is_main: true

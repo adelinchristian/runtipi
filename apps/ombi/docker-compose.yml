@@ -1,21 +1,20 @@
+x-runtipi:
+  schema_version: 2
 services:
   ombi:
     image: lscr.io/linuxserver/ombi:development # 4.60.20-development
-    restart: unless-stopped
-    networks:
-      - tipi_main_network
-    environment:
-      PUID: "1000"
-      PGID: "1000"
-      TZ: ${TZ}
-      BASE_URL: /ombi
+    container_name: ombi
+    hostname: ombi
     ports:
-      - ${APP_PORT}:3579
       - ${APP_PORT}:3579
     volumes:
       - ${APP_DATA_DIR}/data/config:/config
       - /etc/localtime:/etc/localtime:ro
-    labels:
-      runtipi.managed: true
-      runtipi.appurn: ombi:_user
-    hostname: ombi
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=${TZ}
+      - BASE_URL=/ombi
+    x-runtipi:
+      internal_port: "3579"
+      is_main: true

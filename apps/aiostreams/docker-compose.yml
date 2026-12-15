@@ -1,0 +1,29 @@
+x-runtipi:
+  schema_version: 2
+services:
+  aiostreams:
+    image: ghcr.io/viren070/aiostreams:latest # v2.39.1
+    container_name: aiostreams
+    volumes:
+      - ${APP_DATA_DIR}/data:/app/data
+    environment:
+      - PORT=3000
+      - ADDON_NAME=AIOStreams
+      - ADDON_ID=aiostreams.tipi
+      - BASE_URL=${APP_PROTOCOL}://${APP_DOMAIN}
+      - SECRET_KEY=${AIOSTREAMS_SECRET_KEY}
+      - AIOSTREAMS_AUTH=${AIOSTREAMS_AUTH}
+      - ADDON_PASSWORD=${AIOSTREAMS_ADDON_PASSWORD}
+      - DATABASE_URI=sqlite://./data/db.sqlite
+      - TMDB_ACCESS_TOKEN=${AIOSTREAMS_TMDB_ACCESS_TOKEN}
+      - TRUSTED_UUIDS=${AIOSTREAMS_TRUSTED_UUIDS}
+      - TZ=${TZ}
+    healthcheck:
+      test: /nodejs/bin/node /app/scripts/healthcheck.js
+      interval: 1m
+      timeout: 10s
+      retries: 5
+      start_period: 10s
+    x-runtipi:
+      internal_port: 3000
+      is_main: true

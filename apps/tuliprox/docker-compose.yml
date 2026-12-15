@@ -1,0 +1,18 @@
+x-runtipi:
+  schema_version: 2
+services:
+  tuliprox:
+    image: ghcr.io/euzu/tuliprox:latest # 3.3.0
+    container_name: tuliprox
+    user: 1000:1000
+    volumes:
+      - ${APP_DATA_DIR}/data/config:/app/config
+      - ${APP_DATA_DIR}/data/data:/app/data
+      - ${APP_DATA_DIR}/data/backup:/app/backup
+      - ${APP_DATA_DIR}/data/downloads:/app/downloads
+      - ${APP_DATA_DIR}/data/cache:/app/cache
+    environment:
+      - TZ=${TZ}
+    x-runtipi:
+      internal_port: 8901
+      is_main: true

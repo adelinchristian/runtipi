@@ -20,8 +20,9 @@
     "arm64"
   ],
   "version": "latest-sqlite",
-  "tipi_version": 2,
+  "tipi_version": 3,
   "dynamic_config": true,
+  "min_tipi_version": "4.7.0",
   "form_fields": [
     {
       "type": "random",
@@ -49,5 +50,5 @@
     }
   ],
   "created_at": 1795796477675,
-  "updated_at": 1797336079627
+  "updated_at": 1797337553851
 }
